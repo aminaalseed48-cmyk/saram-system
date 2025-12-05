@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>سَرام - العمود الذكي للطاقة الشمسية والري</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- خط لطيف -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", system-ui, sans-serif;
+      background: #e9f3f0;
+      color: #111827;
+    }
+
+    /* شريط علوي */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .notif-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .notif-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #0f766e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      color: #0f766e;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 0;
+      left: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #ef4444;
+    }
+
+    /* التابات فوق */
+
+    .tabs-bar {
+      background: #ffffff;
+      padding: 8px 16px 0;
+      border-bottom: 1px solid #d1d5db;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #4b5563;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    /* محتوى الصفحات */
+
+    .page {
+      display: none;
+      padding: 20px 18px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page-header {
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    /* الشبكة الرئيسية */
+
+    .layout-main {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .layout-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* الرسم التوضيحي للعمود */
+
+    .column-illustration,
+    .irrigation-illustration,
+    .solar-illustration {
+      background: linear-gradient(180deg, #e0f2fe, #f9fafb);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 260px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    .solar-panel {
+      width: 180px;
+      height: 90px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      padding: 6px;
+      gap: 4px;
+      position: relative;
+    }
+
+    .solar-cell {
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    .sun-icon {
+      position: absolute;
+      right: -24px;
+      top: -26px;
+      font-size: 26px;
+    }
+
+    .tank {
+      margin-top: 18px;
+      width: 120px;
+      height: 140px;
+      border-radius: 14px;
+      border: 3px solid #0ea5e9;
+      background: #eff6ff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tank-water {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+      transition: height 0.4s ease;
+    }
+
+    .tank-label {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    .field {
+      margin-top: 18px;
+      width: 100%;
+      max-width: 280px;
+      height: 80px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #16a34a, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 0 12px;
+    }
+
+    .plant {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #22c55e;
+      position: relative;
+    }
+
+    .plant::before,
+    .plant::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #4ade80;
+      top: -10px;
+    }
+
+    .plant::before {
+      right: 12px;
+    }
+
+    .plant::after {
+      left: 12px;
+    }
+
+    /* الكروت */
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.09);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #ecfdf3;
+      color: #166534;
+    }
+
+    .card-subtext {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      margin-top: 6px;
+    }
+
+    /* أزرار */
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #d1d5db;
+      color: #374151;
+    }
+
+    .btn-primary:hover {
+      background: #15803d;
+    }
+
+    /* نصائح / صناديق */
+
+    .section-box {
+      margin-top: 16px;
+      background: #ecfdf3;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #166534;
+    }
+
+    /* صفحة الإحصاءات */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .chart-wrapper {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .chart-wrapper h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    /* جدول الري */
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .schedule-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .toggle {
+      width: 38px;
+      height: 20px;
+      border-radius: 999px;
+      background: #d1d5db;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: white;
+      top: 2px;
+      right: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle.active {
+      background: #22c55e;
+    }
+
+    .toggle.active::after {
+      transform: translateX(-16px);
+    }
+
+    .schedule-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      font-size: 13px;
+    }
+
+    .schedule-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .days-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .day-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #111827;
+      color: white;
+    }
+
+    /* شريط صغير أسفل الجداول */
+
+    .footer-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="topbar-title">لوحة نظام سَرام الذكي</div>
+    <div class="notif-area" title="تنبيهات النظام">
+      <div class="notif-icon">🔔</div>
+      <span class="notif-dot"></span>
+    </div>
+  </header>
+
+  <!-- التابات -->
+  <nav class="tabs-bar">
+    <button class="tab-btn active" data-target="home">🏠 الرئيسية</button>
+    <button class="tab-btn" data-target="irrigation">💧 نظام الري</button>
+    <button class="tab-btn" data-target="solar">☀️ الطاقة الشمسية</button>
+    <button class="tab-btn" data-target="stats">📊 الإحصاءات</button>
+    <button class="tab-btn" data-target="schedule">🗓️ جدولة الري</button>
+  </nav>
+
+  <!-- الصفحة الرئيسية -->
+  <main id="home" class="page active">
+    <div class="page-header">
+      <h1 class="page-title">العمود الذكي للطاقة الشمسية والري</h1>
+      <p class="page-subtitle">نظام متكامل لجمع الضباب، تخزين الماء، والري الذكي للمزروعات.</p>
+    </div>
+
+    <div class="layout-main">
+      <!-- رسم العمود والخزان -->
+      <div class="column-illustration">
+        <div class="solar-panel">
+          <span class="sun-icon">☀️</span>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+        </div>
+
+        <div class="tank">
+          <div class="tank-label">خزان الماء</div>
+          <div class="tank-water" id="tankWater" style="height: 67%;"></div>
+        </div>
+
+        <div class="field">
+          <div class="plant"></div>
+          <div class="plant"></div>
+          <div class="plant"></div>
+          <div class="plant"></div>
+          <div class="plant"></div>
+        </div>
+      </div>
+
+      <!-- البطاقات -->
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">الطاقة الشمسية المشحونة</h3>
+            <span class="chip">ممتاز</span>
+          </div>
+          <p class="card-subtext">حالة البطارية</p>
+          <div class="stat-row">
+            <span>مستوى الشحن</span>
+            <span id="batteryText">94%</span>
+          </div>
+          <div class="progress">
+            <span id="batteryBar" style="width:94%;"></span>
+          </div>
+          <div class="badge">جاري الشحن ⚡</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">مستوى الماء في الخزان</h3>
+            <span class="chip" style="background:#fefce8;color:#92400e;">جيد</span>
+          </div>
+          <p class="card-subtext">السعة المتاحة</p>
+          <div class="stat-row">
+            <span>امتلاء الخزان</span>
+            <span id="waterText">67%</span>
+          </div>
+          <div class="progress">
+            <span id="waterBar" style="width:67%;"></span>
+          </div>
+          <div class="badge" style="background:#eef2ff;color:#3730a3;">نظام جمع الضباب نشط 💧</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">رطوبة التربة</h3>
+            <span class="chip" style="background:#ecfeff;color:#155e75;">مناسبة</span>
+          </div>
+          <p class="card-subtext">مستوى الرطوبة الحالي</p>
+          <div class="stat-row">
+            <span>نسبة الرطوبة</span>
+            <span id="soilText">65%</span>
+          </div>
+          <div class="progress">
+            <span id="soilBar" style="width:65%;"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">الإضاءة الليلية</h3>
+            <span class="chip" id="lightStatusChip">متوقفة</span>
+          </div>
+          <p class="card-subtext">حالة الإنارة في العمود</p>
+          <div class="stat-row">
+            <span>وضع النظام</span>
+            <span id="lightText">في وضع الاستعداد</span>
+          </div>
+          <button class="btn btn-outline" id="toggleLightBtn">تبديل حالة الإضاءة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      ✅ النظام يعمل بكفاءة عالية، ويحدّث البيانات كل بضع ثوان (قيمي هنا تجريبية يمكنك لاحقًا ربطها بـ ESP32).
+    </div>
+  </main>
+
+  <!-- صفحة نظام الري -->
+  <main id="irrigation" class="page">
+    <div class="page-header">
+      <h1 class="page-title">نظام الري الذكي</h1>
+      <p class="page-subtitle">ري تلقائي يعتمد على مستوى الماء ورطوبة التربة.</p>
+    </div>
+
+    <div class="layout-main">
+      <div class="irrigation-illustration">
+        <div class="tank">
+          <div class="tank-label">خزان الري</div>
+          <div class="tank-water" style="height:66%;"></div>
+        </div>
+
+        <div class="field">
+          <div class="plant"></div>
+          <div class="plant"></div>
+          <div class="plant"></div>
+          <div class="plant"></div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">التحكم في المضخة</h3>
+            <span class="chip" id="pumpChip">غير نشط</span>
+          </div>
+          <p class="card-subtext">تشغيل / إيقاف المضخة حسب الحاجة.</p>
+          <div class="stat-row">
+            <span>حالة المضخة</span>
+            <span id="pumpStatus">متوقفة</span>
+          </div>
+          <button class="btn btn-primary" id="pumpBtn">تشغيل المضخة</button>
+          <p class="footer-note">* هذا الزر تجريبي الآن، لاحقًا نربطه مع ريلاي ومضخة فعلية.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">استهلاك الماء اليومي</h3>
+          </div>
+          <p class="card-subtext">تقدير كمية الماء المستخدمة اليوم.</p>
+          <div class="stat-row">
+            <span>استهلاك اليوم</span>
+            <span>12.5 لتر</span>
+          </div>
+          <div class="progress">
+            <span style="width:60%;"></span>
+          </div>
+          <div class="footer-note">الحد الأقصى اليومي: 20 لتر.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- صفحة الطاقة الشمسية -->
+  <main id="solar" class="page">
+    <div class="page-header">
+      <h1 class="page-title">نظام الطاقة الشمسية</h1>
+      <p class="page-subtitle">مراقبة الطاقة المولّدة والمخزنة في البطارية.</p>
+    </div>
+
+    <div class="layout-main">
+      <div class="solar-illustration">
+        <div class="solar-panel">
+          <span class="sun-icon">🌤️</span>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+      <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+        </div>
+        <div class="section-box" style="margin-top:20px;">
+          ☀️ حالة الطقس: مشمس جزئيًا – إنتاج جيد للطاقة.
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">حالة الطاقة الحالية</h3>
+          </div>
+          <div class="stat-row">
+            <span>الطاقة المتاحة الآن</span>
+            <span>92%</span>
+          </div>
+          <div class="progress">
+            <span style="width:92%;"></span>
+          </div>
+          <div class="stat-row" style="margin-top:8px;">
+            <span>شحن البطارية</span>
+            <span>96.3%</span>
+          </div>
+          <div class="progress">
+            <span style="width:96%;"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">معلومات النظام</h3>
+          </div>
+          <div class="stat-row">
+            <span>قدرة اللوحة الشمسية</span>
+            <span>100 واط</span>
+          </div>
+          <div class="stat-row">
+            <span>سعة البطارية</span>
+            <span>12V 20Ah</span>
+          </div>
+          <div class="stat-row">
+            <span>كفاءة النظام</span>
+            <span>92%</span>
+          </div>
+          <div class="stat-row">
+            <span>حالة الطقس</span>
+            <span>مشمس جزئيًا</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">الطاقة الأسبوعية</h3>
+          </div>
+          <div class="chart-wrapper" style="box-shadow:none;padding:0;margin:0;">
+            <canvas id="solarChart"></canvas>
+          </div>
+          <div class="footer-note">متوسط الإنتاج: 4.4 ك.و.س / يومياً (قيمة تجريبية).</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- صفحة الإحصاءات -->
+  <main id="stats" class="page">
+    <div class="page-header">
+      <h1 class="page-title">الإحصاءات التاريخية</h1>
+      <p class="page-subtitle">تحليل شامل لأداء النظام عبر الزمن.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">إجمالي الماء المجمع</h3>
+        </div>
+        <div class="stat-row">
+          <span>إجمالي اللترات</span>
+          <span>2,810 لتر</span>
+        </div>
+        <div class="footer-note">عن الشهر الماضي: +12%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">إجمالي الطاقة المولّدة</h3>
+        </div>
+        <div class="stat-row">
+          <span>الطاقة المنتجة</span>
+          <span>793 kWh</span>
+        </div>
+        <div class="footer-note">عن الشهر الماضي: +18%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">الطاقة المستهلكة</h3>
+        </div>
+        <div class="stat-row">
+          <span>الطاقة المستخدمة</span>
+          <span>533 kWh</span>
+        </div>
+        <div class="footer-note">عن الشهر الماضي: -5%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">أيام التشغيل</h3>
+        </div>
+        <div class="stat-row">
+          <span>عدد الأيام الفعّالة</span>
+          <span>180 يوم</span>
+        </div>
+        <div class="footer-note">كفاءة تشغيل: 99.5%</div>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <h3>الأداء العام للأنظمة</h3>
+      <canvas id="systemsChart"></canvas>
+    </div>
+  </main>
+
+  <!-- صفحة جدولة الري -->
+  <main id="schedule" class="page">
+    <div class="page-header">
+      <h1 class="page-title">جدولة الري الذكي</h1>
+      <p class="page-subtitle">إدارة أوقات الري والتحكم في الإعدادات التلقائية.</p>
+    </div>
+
+    <div class="schedule-grid">
+      <div class="card">
+        <div class="toggle-row">
+          <span>الوضع التلقائي – ري حسب رطوبة التربة</span>
+          <div class="toggle active"></div>
+        </div>
+        <p class="card-subtext">سيتم الري عندما تنخفض الرطوبة عن الحد الأدنى، ويتوقف عند الحد الأعلى.</p>
+
+        <div class="stat-row">
+          <span>الحد الأدنى للرطوبة</span>
+          <span>40%</span>
+        </div>
+        <div class="progress">
+          <span style="width:40%;"></span>
+        </div>
+
+        <div class="stat-row" style="margin-top:10px;">
+          <span>الحد الأقصى للرطوبة</span>
+          <span>80%</span>
+        </div>
+        <div class="progress">
+          <span style="width:80%;"></span>
+        </div>
+
+        <div class="footer-note">يمكن لاحقًا ربط هذه القيم مباشرة بحساس رطوبة التربة.</div>
+      </div>
+
+      <div>
+        <div class="schedule-card">
+          <div class="schedule-row">
+            <strong>جدول الري #1</strong>
+            <span class="day-pill">نشط</span>
+          </div>
+          <div class="schedule-row">
+            <span>المدة</span>
+            <span>15 دقيقة</span>
+          </div>
+          <div class="schedule-row">
+            <span>الوقت</span>
+            <span>06:00 صباحًا</span>
+          </div>
+          <div class="days-row">
+            <span class="day-pill">السبت</span>
+            <span class="day-pill">الإثنين</span>
+            <span class="day-pill">الأربعاء</span>
+          </div>
+          <div class="footer-note">سيتم الري لمدة 15 دقيقة أيام الجدول المحددة.</div>
+        </div>
+
+        <div class="schedule-card" style="margin-top:10px;">
+          <div class="schedule-row">
+            <strong>جدول الري #2</strong>
+            <span class="day-pill" style="background:#6b7280;">غير نشط</span>
+          </div>
+          <div class="schedule-row">
+            <span>المدة</span>
+            <span>20 دقيقة</span>
+          </div>
+          <div class="schedule-row">
+            <span>الوقت</span>
+            <span>08:00 مساءً</span>
+          </div>
+          <div class="days-row">
+            <span class="day-pill">الأحد</span>
+            <span class="day-pill">الخميس</span>
+          </div>
+          <div class="footer-note">يمكنك تفعيل الجدول عند الحاجة لري إضافي.</div>
+        </div>
+
+        <div class="section-box" style="margin-top:10px;">
+          💡 نصائح الري:
+          <ul style="margin:6px 16px 0;font-size:12px;">
+            <li>الري الصباحي أفضل لتقليل التبخر.</li>
+            <li>تجنّبي الري في وقت الظهيرة قدر الإمكان.</li>
+            <li>معظم النباتات تحتاج 15–20 دقيقة ري في الجلسة الواحدة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- مكتبة Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // تبديل الصفحات
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const pages = document.querySelectorAll(".page");
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        pages.forEach(p => p.classList.remove("active"));
+        const target = btn.getAttribute("data-target");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // تبديل حالة الإضاءة (تجريبي)
+    const toggleLightBtn = document.getElementById("toggleLightBtn");
+    const lightStatusChip = document.getElementById("lightStatusChip");
+    const lightText = document.getElementById("lightText");
+    let lightOn = false;
+
+    toggleLightBtn.addEventListener("click", () => {
+      lightOn = !lightOn;
+      if (lightOn) {
+        lightStatusChip.textContent = "نشطة";
+        lightStatusChip.style.background = "#dcfce7";
+        lightStatusChip.style.color = "#166534";
+        lightText.textContent = "الإضاءة الليلية تعمل";
+      } else {
+        lightStatusChip.textContent = "متوقفة";
+        lightStatusChip.style.background = "#f3f4f6";
+        lightStatusChip.style.color = "#374151";
+        lightText.textContent = "في وضع الاستعداد";
+      }
+    });
+
+    // تبديل حالة المضخة (تجريبي)
+    const pumpBtn = document.getElementById("pumpBtn");
+    const pumpStatus = document.getElementById("pumpStatus");
+    const pumpChip = document.getElementById("pumpChip");
+    let pumpOn = false;
+
+    pumpBtn.addEventListener("click", () => {
+      pumpOn = !pumpOn;
+      if (pumpOn) {
+        pumpStatus.textContent = "تعمل الآن";
+        pumpChip.textContent = "نشط";
+        pumpChip.style.background = "#dcfce7";
+        pumpChip.style.color = "#166534";
+        pumpBtn.textContent = "إيقاف المضخة";
+      } else {
+        pumpStatus.textContent = "متوقفة";
+        pumpChip.textContent = "غير نشط";
+        pumpChip.style.background = "#f3f4f6";
+        pumpChip.style.color = "#374151";
+        pumpBtn.textContent = "تشغيل المضخة";
+      }
+    });
+
+    // رسم مخطط الطاقة الأسبوعية
+    const solarCtx = document.getElementById("solarChart");
+    if (solarCtx) {
+      new Chart(solarCtx, {
+        type: "line",
+        data: {
+          labels: ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"],
+          datasets: [{
+            label: "الطاقة المنتجة (kWh)",
+            data: [2.2, 3, 1.5, 4, 3.5, 4.2, 5],
+            borderColor: "#16a34a",
+            borderWidth: 3,
+            tension: 0.3,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    // رسم مخطط أداء الأنظمة
+    const systemsCtx = document.getElementById("systemsChart");
+    if (systemsCtx) {
+      new Chart(systemsCtx, {
+        type: "bar",
+        data: {
+          labels: ["الطاقة الشمسية", "جمع المياه", "نظام الري", "الإضاءة"],
+          datasets: [{
+            label: "كفاءة النظام (%)",
+            data: [92, 88, 95, 90],
+            backgroundColor: ["#22c55e", "#0ea5e9", "#4f46e5", "#f97316"]
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 100
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
